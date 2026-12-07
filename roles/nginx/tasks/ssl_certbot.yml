@@ -62,7 +62,7 @@
   shell:
     cmd: |
       rm -rf /etc/letsencrypt/live/{{ item.name }} /etc/letsencrypt/renewal/{{ item.name }}.conf /etc/letsencrypt/archive/{{ item.name }}
-      certbot certonly --cert-name {{ item.name }} --webroot --preferred-challenges http -w /opt/nginx/ssl/webroot/{{ item.name }} -d {{ item.name }} -m {{ item.ssl_certbot_email }} --agree-tos --noninteractive {{ item.ssl_certbot_options | default(ssl_certbot_options) }}
+      certbot certonly --cert-name {{ item.name }} --webroot --preferred-challenges http -w /opt/nginx/ssl/webroot/{{ item.name }} -d {{ item.name }} -m {{ item.ssl_certbot_email }} --agree-tos --noninteractive --key-type ecdsa --elliptic-curve secp384r1 {{ item.ssl_certbot_options | default(ssl_certbot_options) }}
     creates: '/etc/letsencrypt/live/{{ item.name }}/chain.pem'
   register: certbot_gen
   retries: 3
