@@ -11,8 +11,8 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program. If not, see https://www.gnu.org/licenses/.
 
-forgejo_url: https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-amd64
-forgejo_checksum: 'sha256:760cf8c6da9fb344908eebd1ebf920b79620fce6ebb22efa8f8c1e483652c1ee'
+forgejo_url: https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-amd64
+forgejo_checksum: 'sha256:f9188d197d6ec5100165100a12ba71612e86f3dba772ad99eebc897c439fe79a'
 
 forgejo_root_path: /opt/forgejo
 
