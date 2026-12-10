@@ -1,0 +1,20 @@
+[Unit]
+Description=LiveKit SFU server
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=docker.io/livekit/livekit-server:latest
+Exec=--config /etc/livekit.yaml
+Volume=/opt/livekit/livekit.yaml:/etc/livekit.yaml:z
+PublishPort=127.0.0.1:7880:7880
+PublishPort=7881:7881
+PublishPort=7882:7882/udp
+PublishPort=50000-50200:50000-50200/udp
+
+[Service]
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,30 @@
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program. If not, see https://www.gnu.org/licenses/.
+
+- name: F2RSM LiveKit instance
+  hosts: livekit
+  roles:
+    - role: ../roles/livekit
+      vars:
+        livekit_domain: livekit.interactions-team.fr
+        livekit_external_ip: 149.202.71.92
+        livekit_api_key: livekit
+        livekit_api_secret: !vault |
+          $ANSIBLE_VAULT;1.1;AES256
+          31613165333737373233323137333831306364313032626435353563343936363230613265616638
+          3632636539663836333737653265333064346539653062650a343361336534376533663336363565
+          63653631636463376632393431666161386233323362373136653135663533646238373231303837
+          3764333661376536390a386164313432353334343665326137323231353066653762393831653038
+          37633662636435383466393331623231326666633166366266313533613639343331346366373638
+          3139613136393165323030383761333133303364393838353961
+  tags: [livekit]

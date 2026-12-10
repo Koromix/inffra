@@ -1,0 +1,71 @@
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program. If not, see https://www.gnu.org/licenses/.
+
+- name: Configure livekit user
+  user:
+    name: livekit
+    state: present
+  become: yes
+
+- name: Install packages
+  apt:
+    update_cache: no
+    pkg:
+      - podman
+    state: latest
+  become: yes
+
+- name: Prepare LiveKit main directory
+  file:
+    path: '{{ item.path }}'
+    state: directory
+    owner: '{{ item.owner }}'
+    group: '{{ item.group }}'
+    mode: '0755'
+  loop:
+    - path: '{{ livekit_root_path }}'
+      owner: root
+      group: root
+  become: yes
+
+- name: Configure LiveKit
+  template:
+    src: livekit.yaml.j2
+    dest: /opt/livekit/livekit.yaml
+    owner: root
+    group: root
+    mode: '0600'
+  become: yes
+
+- name: Install Podman Quadlet file
+  template:
+    src: livekit.container.j2
+    dest: /etc/containers/systemd/livekit.container
+    owner: root
+    group: root
+    mode: '0644'
+  become: yes
+
+- name: Reload systemd units
+  systemd:
+    daemon_reload: yes
+  when: 'not ansible_check_mode'
+  become: yes
+
+- name: Restart LiveKit services
+  service:
+    name: livekit
+    state: restarted
+    enabled: yes
+  when: 'not ansible_check_mode'
+  become: yes
