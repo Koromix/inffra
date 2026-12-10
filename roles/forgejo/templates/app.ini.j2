@@ -20,6 +20,7 @@ SQLITE_JOURNAL_MODE = WAL
 INSTALL_LOCK = true
 SECRET_KEY_URI = file:{{ forgejo_root_path }}/etc/secret_key
 INTERNAL_TOKEN_URI = file:{{ forgejo_root_path }}/etc/internal_token
+REVERSE_PROXY_TRUSTED_PROXIES = 127.0.0.0/8,::1/128
 
 {% if forgejo_config.security is defined %}
 {% for key, value in forgejo_config.security.items() %}
