@@ -11,8 +11,8 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program. If not, see https://www.gnu.org/licenses/.
 
-mattermost_url: https://releases.mattermost.com/12.1.1/mattermost-12.1.1-linux-amd64.tar.gz
-mattermost_checksum: 'sha256:02eb409a54d675fe70227e08c8d7de86206776ccc155bcedb2b474235920e22f'
+mattermost_url: https://releases.mattermost.com/12.2.1/mattermost-12.2.1-linux-amd64.tar.gz
+mattermost_checksum: 'sha256:784fb87d1a3b04abaff463fdc9a7b9cdc4183088073561fde392044d30b75eed'
 
 mattermost_root_path: /opt/mattermost
 
