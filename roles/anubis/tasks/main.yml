@@ -34,11 +34,16 @@
 
 - name: Configure Anubis
   template:
-    src: anubis.env.j2
-    dest: '/etc/anubis/{{ anubis_name }}.env'
+    src: '{{ item.src }}'
+    dest: '{{ item.dest }}'
     owner: root
     group: root
     mode: 0644
+  loop:
+    - src: anubis.env.j2
+      dest: '/etc/anubis/{{ anubis_name }}.env'
+    - src: policy.yaml.j2
+      dest: '/etc/anubis/{{ anubis_name }}.yaml'
   become: yes
 
 - name: Reload systemd units
