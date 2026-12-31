@@ -1,0 +1,23 @@
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program. If not, see https://www.gnu.org/licenses/.
+
+anubis_url: https://github.com/TecharoHQ/anubis/releases/download/v1.29.1/anubis_1.29.1_amd64.deb
+anubis_checksum: 'sha256:daf114cf6c37402a7910e24144f77ab2d35b64dd1277dfeec7df4638a39890b5'
+
+anubis_root_path: /opt/anubis
+
+anubis_difficulty: 4
+
+# anubis_name:
+# anubis_bind:
+# anubis_target:

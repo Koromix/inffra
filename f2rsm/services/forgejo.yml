@@ -14,6 +14,11 @@
 - name: Forgejo
   hosts: git
   roles:
+    - role: ../roles/anubis
+      vars:
+        anubis_name: forgejo
+        anubis_bind: 127.0.0.1:3001
+        anubis_target: http://127.0.0.1:3000
     - role: ../roles/forgejo
       vars:
         forgejo_name: F2RSMpsy

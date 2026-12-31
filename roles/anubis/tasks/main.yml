@@ -1,0 +1,56 @@
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program. If not, see https://www.gnu.org/licenses/.
+
+- name: Prepare Anubis base directory
+  file:
+    path: '{{ anubis_root_path }}'
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+  become: yes
+
+- name: Fetch package
+  get_url:
+    url: '{{ anubis_url }}'
+    dest: '{{ anubis_root_path }}/anubis.deb'
+    checksum: '{{ anubis_checksum }}'
+  become: yes
+
+- name: Install package
+  apt:
+    deb: '{{ anubis_root_path }}/anubis.deb'
+  become: yes
+
+- name: Configure Anubis
+  template:
+    src: anubis.env.j2
+    dest: '/etc/anubis/{{ anubis_name }}.env'
+    owner: root
+    group: root
+    mode: 0644
+  become: yes
+
+- name: Reload systemd units
+  systemd:
+    daemon_reload: yes
+  when: 'not ansible_check_mode'
+  become: yes
+
+- name: Restart Anubis services
+  service:
+    name: 'anubis@{{ anubis_name }}'
+    state: restarted
+    enabled: yes
+  when: 'not ansible_check_mode'
+  become: yes
